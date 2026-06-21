@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Madre Rosmery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fcf9f9;
+            --primary-color: #d4af37; /* Tono dorado elegante */
+            --text-dark: #2c2c2c;
+            --text-light: #666666;
+            --card-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Contenedores de las pantallas */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+        }
+
+        #welcome-screen {
+            z-index: 20;
+            opacity: 1;
+            visibility: visible;
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://www.transparenttextures.com/patterns/stardust.png');
+        }
+
+        #main-screen {
+            z-index: 10;
+            opacity: 0;
+            visibility: hidden;
+            background: radial-gradient(circle at center, #ffffff 0%, #f4e1e1 100%);
+        }
+
+        /* Tarjetas de cristal */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Tipografía */
+        h1, h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .welcome-title {
+            font-size: 2.5rem;
+            color: #b76e79; /* Oro rosa */
+        }
+
+        .welcome-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .main-title {
+            font-size: 2.2rem;
+            color: #b76e79;
+            margin-top: 20px;
+        }
+
+        .message {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .message p {
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #b76e79;
+            font-weight: 600;
+        }
+
+        /* Botón de Entrada */
+        .btn-entrar {
+            background: #b76e79;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 20px rgba(183, 110, 121, 0.3);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .btn-entrar:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(183, 110, 121, 0.5);
+            background: #a35d67;
+        }
+
+        /* Contenedor de la foto */
+        .photo-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, #b76e79, #f4e1e1);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .firma {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #b76e79;
+            margin-top: 20px;
+            border-top: 1px solid rgba(183, 110, 121, 0.3);
+            padding-top: 20px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Animación de entrada de la tarjeta principal */
+        .slide-up {
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide-up.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 600px) {
+            .glass-card { padding: 40px 25px; }
+            .welcome-title { font-size: 2rem; }
+            .main-title { font-size: 1.8rem; }
+            .photo-container { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE BIENVENIDA -->
+    <div id="welcome-screen" class="screen">
+        <div class="glass-card">
+            <h1 class="welcome-title">Bienvenida,<br>Madre Rosmery</h1>
+            <p class="welcome-subtitle">Un detalle preparado con todo mi amor para ti, de parte de tu hijo Jhampier.</p>
+            <button class="btn-entrar" id="btn-entrar">Entrar ✨</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA PRINCIPAL (CARTA Y FOTO) -->
+    <div id="main-screen" class="screen">
+        <div class="glass-card slide-up" id="main-card">
+            
+            <div class="photo-container">
+                <!-- AQUÍ VA LA FOTO: Asegúrate de que se llame madre.png -->
+                <img src="madre.png" alt="Mi madre Rosmery" onerror="this.src='https://via.placeholder.com/180x180/f4e1e1/b76e79?text=Mamá'">
+            </div>
+
+            <h2 class="main-title">¡Feliz Día, Mamá!</h2>
+            
+            <div class="message">
+                <p>Hoy que el mundo celebra a los padres, yo quiero celebrarte a ti, porque para mí, tú has sido ambas cosas y mucho más.</p>
+                <p>Gracias, <span class="highlight">madre Rosmery</span>, por estar siempre ahí, en cada uno de mis pasos. Por ser mi refugio cuando sentía miedo, mi motivación cuando no tenía fuerzas, y mi mayor ejemplo de lucha y valentía.</p>
+                <p>No necesité que nadie más ocupara ese lugar, porque tú te encargaste de llenarlo todo con tu amor incondicional, con tu esfuerzo incansable y con tu paciencia infinita. Escribiste en mi vida la mejor historia de amor: la de una madre que se convirtió en todo para su hijo.</p>
+            </div>
+
+            <div class="firma">
+                Con todo mi amor,<br>Jhampier
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('btn-entrar').addEventListener('click', function() {
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const mainScreen = document.getElementById('main-screen');
+            const mainCard = document.getElementById('main-card');
+
+            // Desvanecer la pantalla de bienvenida
+            welcomeScreen.style.opacity = '0';
+            
+            setTimeout(() => {
+                welcomeScreen.style.visibility = 'hidden';
+                
+                // Mostrar la pantalla principal
+                mainScreen.style.visibility = 'visible';
+                mainScreen.style.opacity = '1';
+                
+                // Activar la animación de la tarjeta principal
+                setTimeout(() => {
+                    mainCard.classList.add('active');
+                }, 100);
+
+            }, 1000); // Espera a que termine la transición de 1 segundo
+        });
+    </script>
+</body>
+</html>
